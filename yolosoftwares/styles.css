@@ -73,11 +73,11 @@ ul {
 .newsletter__inner {
   flex: 1;
   display: grid;
-  grid-template-columns: 5fr 6fr 60px;
+  grid-template-columns: 5fr 6fr;
   grid-template-rows: auto 1fr;
   grid-template-areas:
-    "signup nav top"
-    "mark mark mark";
+    "signup nav"
+    "mark mark";
   align-items: start;
   column-gap: 24px;
   row-gap: 48px;
@@ -97,118 +97,15 @@ ul {
 }
 
 .signup__title {
-  margin: 0 0 24px;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 56px;
-  font-weight: 500;
-  line-height: 0.9;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-transform: lowercase;
   color: var(--ink);
   overflow-wrap: anywhere;
-}
-
-.field {
-  position: relative;
-}
-
-.field__row {
-  position: relative;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 1px 0 0 var(--ink);
-}
-
-.field__input {
-  appearance: none;
-  width: 100%;
-  min-height: 34.66px;
-  margin: 0;
-  padding: 8px 50px 8px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  caret-color: var(--ink);
-  font-family: var(--font-label);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.field__input::placeholder {
-  color: var(--ink);
-  opacity: 1;
-}
-
-.field__input:focus {
-  outline: none;
-}
-
-.field__row:focus-within {
-  box-shadow: 0 2px 0 0 var(--ink);
-}
-
-.field__input:-webkit-autofill,
-.field__input:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--ink);
-  transition: background-color 9999s;
-}
-
-.field__submit {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  cursor: pointer;
-  transform: translateY(-50%);
-  transition: transform 180ms var(--ease);
-}
-
-.field__submit svg {
-  display: block;
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
-
-.field__submit:hover,
-.field__submit:focus-visible {
-  transform: translate(4px, -50%);
-}
-
-.field__submit:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-  border-radius: 50%;
-}
-
-.field__note {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-  margin: 0;
-  font-family: var(--font-label);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.field.is-sent .field__row {
-  box-shadow: none;
-}
-
-.field.is-sent .field__input,
-.field.is-sent .field__submit {
-  display: none;
 }
 
 /* ---------- contact + nav ----------------------------------------- */
@@ -266,39 +163,38 @@ ul {
   display: flex;
   align-items: flex-end;
   min-height: 44px;
-  gap: 30px;
+  gap: 14px;
 }
 
-/* ---------- back to top ------------------------------------------- */
-
-.to-top {
-  grid-area: top;
-  justify-self: end;
-  align-self: start;
-  display: block;
-  width: 72px;
-  height: 62px;
-  padding: 6px;
-  color: var(--ink);
-  transition: transform 220ms var(--ease);
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 220ms var(--ease);
 }
 
-.to-top svg {
+.social svg {
   display: block;
-  width: 60px;
-  height: 60px;
+  width: 18px;
+  height: 18px;
   fill: currentColor;
-  transform: rotate(-90deg);
 }
 
-.to-top:hover {
-  transform: translateY(-4px);
+.social a:hover,
+.social a:focus-visible {
+  text-decoration: none;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--blue);
+  transform: translateY(-3px);
 }
 
-.to-top:focus-visible {
+.social a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
-  border-radius: 50%;
 }
 
 /* ---------- logo -------------------------------------------------- */
@@ -330,11 +226,11 @@ ul {
   }
 
   .newsletter__inner {
-    grid-template-columns: 1fr 60px;
+    grid-template-columns: 1fr;
     grid-template-areas:
-      "signup top"
-      "nav nav"
-      "mark mark";
+      "signup"
+      "nav"
+      "mark";
     row-gap: 56px;
   }
 
@@ -362,7 +258,6 @@ ul {
   }
 
   .newsletter__inner {
-    grid-template-columns: 1fr 48px;
     row-gap: 32px;
   }
 
@@ -373,12 +268,6 @@ ul {
   .signup__title {
     font-size: clamp(38px, 11vw, 48px);
     max-width: 10ch;
-  }
-
-  .to-top,
-  .to-top svg {
-    width: 48px;
-    height: 48px;
   }
 
   .footnav {

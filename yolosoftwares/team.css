@@ -55,6 +55,9 @@ a {
   max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--gutter);
+  /* the portrait glow bleeds past the edge on purpose; never let it scroll
+     sideways. Root-level overflow is ignored by iOS Safari, so clip here. */
+  overflow-x: clip;
 }
 
 .topbar {
@@ -114,14 +117,16 @@ a:focus-visible {
 
 /* ---------- hero ---------------------------------------------------- */
 
+/* The crew photo is a wide group shot (about 2.9 : 1), so the heading sits
+   above it and the photo gets the full content width. */
 .stage {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-template-areas: "copy portrait";
-  align-items: center;
-  gap: 32px;
-  padding-block: 32px 8px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "copy" "portrait";
+  align-content: end;
+  gap: 40px;
+  padding-block: 40px 8px;
 }
 
 .stage__copy {
@@ -167,14 +172,14 @@ a:focus-visible {
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* ---------- the trio, with light behind it -------------------------- */
+/* ---------- the crew, with light behind it -------------------------- */
 
 .stage__portrait {
   grid-area: portrait;
   position: relative;
   justify-self: center;
   align-self: end;
-  width: min(100%, 1180px);
+  width: min(100%, 1400px);
   margin: 0;
   z-index: 1;
   isolation: isolate;
@@ -187,7 +192,9 @@ a:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 74svh;
+  /* fill the width, but never push the page past one screen: ~460px is
+     the topbar + heading + caption + footer stack */
+  max-height: max(260px, min(54svh, calc(100svh - 460px)));
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.8));
@@ -380,8 +387,6 @@ a:focus-visible {
   }
 
   .stage {
-    grid-template-columns: 1fr;
-    grid-template-areas: "copy" "portrait";
     align-content: center;
     gap: 32px;
   }
@@ -392,14 +397,6 @@ a:focus-visible {
 
   .stage__title {
     font-size: clamp(60px, 11vw, 100px);
-  }
-
-  .stage__portrait {
-    width: min(100%, 940px);
-  }
-
-  .stage__photo {
-    max-height: 52svh;
   }
 }
 
@@ -439,9 +436,11 @@ a:focus-visible {
     font-size: 14px;
   }
 
+  /* six people in a row: give them every pixel of the phone width */
   .stage__portrait {
-    width: 100%;
+    width: calc(100% + 2 * var(--gutter));
     max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
     justify-self: center;
   }
 
@@ -451,6 +450,7 @@ a:focus-visible {
 
   .stage__caption {
     margin-top: 12px;
+    padding-inline: var(--gutter);
     font-size: 11px;
   }
 }

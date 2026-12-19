@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects</title>
+  <meta name="description" content="Recent launches. Web apps, mobile apps, SaaS products, landing pages." />
+  <meta name="theme-color" content="#0040fa" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="team.css" />
+  <link rel="stylesheet" href="contact.css" />
+  <link rel="stylesheet" href="projects.css" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+</head>
+<body>
+  <div class="team">
+    <header class="topbar">
+      <a class="topbar__brand" href="index.html" aria-label="Home">
+        <img class="topbar__logo" src="logo.png" width="96" height="84" alt="You Only Launch Once" />
+      </a>
+
+      <nav class="topbar__nav" aria-label="Primary">
+        <a href="index.html">home</a>
+        <a href="projects.html" aria-current="page">projects</a>
+        <a href="index.html">why us</a>
+        <a href="contact.html">contact</a>
+        <a href="team.html">team</a>
+      </nav>
+    </header>
+
+    <main class="work">
+      <div class="contact__glow" aria-hidden="true"></div>
+
+      <section class="work__head">
+        <div>
+          <p class="eyebrow">you only launch once</p>
+          <h1 class="stage__title">the work<span class="stage__period">.</span></h1>
+        </div>
+
+        <fieldset class="brief__chips work__filter">
+          <legend class="visually-hidden">Filter projects</legend>
+          <label><input type="radio" name="filter" value="all" checked /><span>all</span></label>
+          <label><input type="radio" name="filter" value="web" /><span>web</span></label>
+          <label><input type="radio" name="filter" value="mobile" /><span>mobile</span></label>
+          <label><input type="radio" name="filter" value="saas" /><span>saas</span></label>
+          <label><input type="radio" name="filter" value="landing" /><span>landing</span></label>
+        </fieldset>
+      </section>
+
+      <ul class="work__grid" id="work-grid">
+        <li class="card" data-cat="saas">
+          <div class="card__visual">
+            <div class="mock mock--browser">
+              <i class="mock__bar"></i>
+              <div class="mock__dash"><b></b><b></b><b></b><em></em></div>
+            </div>
+            <span class="card__year">2026</span>
+          </div>
+          <div class="card__body">
+            <p class="card__tags">saas / dashboard / fintech</p>
+            <h2 class="card__title">Northwind Ops</h2>
+            <p class="card__text">A revenue ops dashboard for a Series A fintech. 40+ integrations, one clean view.</p>
+            <dl class="card__stats">
+              <div><dt>build</dt><dd>11wk</dd></div>
+              <div><dt>efficiency</dt><dd>+42%</dd></div>
+              <div><dt>daily users</dt><dd>2.8k</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="card" data-cat="mobile">
+          <div class="card__visual">
+            <div class="mock mock--phone">
+              <i class="mock__notch"></i>
+              <div class="mock__rings"><b></b><b></b><b></b></div>
+              <div class="mock__lines"><b></b><b></b></div>
+            </div>
+            <span class="card__year">2026</span>
+          </div>
+          <div class="card__body">
+            <p class="card__tags">mobile / ios &amp; android / habits</p>
+            <h2 class="card__title">Peachy Habits</h2>
+            <p class="card__text">A habit tracker that doesn't shame you. Offline-first, 12k downloads in month one.</p>
+            <dl class="card__stats">
+              <div><dt>build</dt><dd>8wk</dd></div>
+              <div><dt>rating</dt><dd>4.8★</dd></div>
+              <div><dt>month 1</dt><dd>12k</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="card" data-cat="landing">
+          <div class="card__visual">
+            <div class="mock mock--browser">
+              <i class="mock__bar"></i>
+              <div class="mock__hero"><b></b><b></b><em></em></div>
+            </div>
+            <span class="card__year">2026</span>
+          </div>
+          <div class="card__body">
+            <p class="card__tags">landing / product launch / ai</p>
+            <h2 class="card__title">Orbital.ai</h2>
+            <p class="card__text">Launch site for an AI observability tool. Copy, design, code, live in two weeks.</p>
+            <dl class="card__stats">
+              <div><dt>build</dt><dd>2wk</dd></div>
+              <div><dt>conversion</dt><dd>8.2%</dd></div>
+              <div><dt>waitlist</dt><dd>3.4k</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="card" data-cat="web">
+          <div class="card__visual">
+            <div class="mock mock--browser">
+              <i class="mock__bar"></i>
+              <div class="mock__tiles"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+            </div>
+            <span class="card__year">2025</span>
+          </div>
+          <div class="card__body">
+            <p class="card__tags">web app / marketplace / two-sided</p>
+            <h2 class="card__title">Saltwater</h2>
+            <p class="card__text">A two-sided marketplace for freelance ocean scientists. A real niche, and profitable.</p>
+            <dl class="card__stats">
+              <div><dt>build</dt><dd>14wk</dd></div>
+              <div><dt>experts</dt><dd>380+</dd></div>
+              <div><dt>year 1</dt><dd>$1.2M</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="card" data-cat="saas">
+          <div class="card__visual">
+            <div class="mock mock--browser">
+              <i class="mock__bar"></i>
+              <div class="mock__doc"><b></b><b></b><b></b><b></b><b></b></div>
+            </div>
+            <span class="card__year">2025</span>
+          </div>
+          <div class="card__body">
+            <p class="card__tags">saas / content tool / ai</p>
+            <h2 class="card__title">Lumen &amp; Co.</h2>
+            <p class="card__text">An AI-assisted writing tool for legal teams. Strict permissions, full audit logs.</p>
+            <dl class="card__stats">
+              <div><dt>build</dt><dd>16wk</dd></div>
+              <div><dt>clients</dt><dd>28</dd></div>
+              <div><dt>data leaks</dt><dd>0</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="card" data-cat="mobile">
+          <div class="card__visual">
+            <div class="mock mock--phone mock--tilt">
+              <i class="mock__notch"></i>
+              <div class="mock__moon"></div>
+              <div class="mock__lines"><b></b><b></b></div>
+            </div>
+            <span class="card__year">2025</span>
+          </div>
+          <div class="card__body">
+            <p class="card__tags">mobile / ios / wellness</p>
+            <h2 class="card__title">Moonshot</h2>
+            <p class="card__text">A sleep-tracking iOS app for insomniacs. Native Swift, HealthKit, featured on the App Store.</p>
+            <dl class="card__stats">
+              <div><dt>build</dt><dd>10wk</dd></div>
+              <div><dt>health</dt><dd>#3</dd></div>
+              <div><dt>rating</dt><dd>4.9★</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ul>
+
+      <p class="work__empty" id="work-empty" hidden>nothing here yet. soon.</p>
+
+      <section class="work__cta">
+        <h2 class="work__cta-title">got a thing to launch?</h2>
+        <a class="brief__send" href="contact.html">start a project</a>
+      </section>
+    </main>
+
+    <footer class="team-foot">
+      <span class="team-foot__copy">2026</span>
+    </footer>
+  </div>
+
+  <script src="projects.js" defer></script>
+</body>
+</html>

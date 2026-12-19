@@ -1,0 +1,341 @@
+/* ------------------------------------------------------------------
+   Yolo Softwares contact screen
+   Sits on top of team.css: same topbar, footer, type and blue.
+   ------------------------------------------------------------------ */
+
+.contact {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 64px;
+  padding-block: 48px 56px;
+}
+
+/* soft light behind the heading, same recipe as the team portrait */
+.contact__glow {
+  position: absolute;
+  left: -10%;
+  top: 10%;
+  width: 60%;
+  height: 80%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 70%);
+  filter: blur(40px);
+  animation: breathe-a 13s var(--ease) infinite alternate;
+}
+
+.contact__copy,
+.brief {
+  animation: arrive 1.1s var(--ease) both;
+}
+
+.brief {
+  animation-delay: 120ms;
+}
+
+.contact__mail {
+  display: inline-block;
+  margin-top: 36px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: border-color 180ms var(--ease), transform 220ms var(--ease);
+}
+
+.contact__mail:hover,
+.contact__mail:focus-visible {
+  border-bottom-color: var(--ink);
+  transform: translateX(4px);
+}
+
+.contact__facts {
+  display: grid;
+  gap: 18px;
+  margin: 48px 0 0;
+}
+
+.contact__facts div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+}
+
+.contact__facts dt,
+.brief__label {
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.contact__facts dd {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-icons a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 220ms var(--ease);
+}
+
+.social-icons svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.social-icons a:hover,
+.social-icons a:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.contact__facts div:last-child {
+  align-items: center;
+}
+
+/* ---------- the brief form ----------------------------------------- */
+
+.brief {
+  display: grid;
+  gap: 36px;
+  padding: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+}
+
+.brief__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.brief__chips legend {
+  margin-bottom: 14px;
+  padding: 0;
+}
+
+.brief__chips label {
+  position: relative;
+  cursor: pointer;
+}
+
+.brief__chips input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brief__chips span {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.brief__chips label:hover span {
+  border-color: var(--ink);
+}
+
+.brief__chips input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--blue);
+}
+
+.brief__chips input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.brief__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.brief__field {
+  display: grid;
+  gap: 10px;
+}
+
+.brief__field input,
+.brief__field textarea {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  caret-color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 180ms var(--ease);
+}
+
+.brief__field textarea {
+  min-height: 96px;
+}
+
+.brief__field input::placeholder,
+.brief__field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.brief__field input:focus,
+.brief__field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.brief__field [aria-invalid="true"] {
+  border-bottom-color: #ffd2d2;
+}
+
+.brief__field input:-webkit-autofill,
+.brief__field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  transition: background-color 9999s;
+}
+
+.brief__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.brief__send {
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--blue);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.brief__send:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.brief__send:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.brief__send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.brief__status {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- responsive --------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .contact__glow {
+    width: 90%;
+    height: 50%;
+    top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact {
+    padding-block: 36px 40px;
+    gap: 40px;
+  }
+
+  .contact__mail {
+    font-size: clamp(18px, 6vw, 24px);
+    overflow-wrap: anywhere;
+  }
+
+  .contact__facts div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .brief {
+    padding: 28px 22px;
+    border-radius: 22px;
+    gap: 28px;
+  }
+
+  .brief__row {
+    grid-template-columns: 1fr;
+  }
+
+  .brief__send {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__glow,
+  .contact__copy,
+  .brief {
+    animation: none !important;
+  }
+}
